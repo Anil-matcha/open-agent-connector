@@ -52,6 +52,35 @@ class HappyWanAPI:
             },
         )
 
+    def image_to_video(
+        self, images_list, prompt="", aspect_ratio="16:9", duration=5, resolution="720p"
+    ):
+        """Submit a HappyHorse 1.1 image-to-video job."""
+        if not images_list:
+            raise ValueError("images_list must contain at least one image URL")
+        return self._submit(
+            "happy-horse-1.1-image-to-video",
+            {
+                "images_list": images_list,
+                "prompt": prompt,
+                "aspect_ratio": aspect_ratio,
+                "duration": duration,
+                "resolution": resolution,
+            },
+        )
+
+    def video_edit(self, video_url, prompt, audio_setting="origin", resolution="1080p"):
+        """Submit a HappyHorse 1.1 natural-language video-edit job."""
+        return self._submit(
+            "happy-horse-1.1-video-edit",
+            {
+                "video_url": video_url,
+                "prompt": prompt,
+                "audio_setting": audio_setting,
+                "resolution": resolution,
+            },
+        )
+
     def get_result(self, request_id):
         response = requests.get(
             f"{self.base_url}/predictions/{request_id}/result",

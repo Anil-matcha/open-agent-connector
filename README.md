@@ -1,20 +1,54 @@
-# HappyWan API — Python Client and Wan 3 / HappyHorse Video Examples
+# HappyWan API — Python Client, Wan 3 and HappyHorse 1.1 Video Generation Examples
 
 [![Powered by MuAPI](https://img.shields.io/badge/Powered%20by-MuAPI-6366f1?style=flat-square)](https://muapi.ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 
-> **Status: HappyWan is not available on MuAPI.** HappyWan is a reported video model described as a blend of Wan and HappyHorse, with claimed support for 50 reference inputs and 45-second clips. Those figures come from an unverified social post, and no official release, endpoint, or pricing has been announced. This repository does **not** call a HappyWan endpoint.
+> **Status: HappyWan is not available on MuAPI.** HappyWan is a reported video model described as a blend of Wan and HappyHorse, with claimed support for 50 reference inputs and 45-second clips. Those figures come from a single unverified social post. No official release, endpoint, request schema, or pricing has been announced, and **this repository does not call a HappyWan endpoint**.
 
-What it does provide: a small, working Python client and examples for the two live model families HappyWan is said to combine, **Wan 3.0** and **HappyHorse 1.1**, on MuAPI. MuAPI uses an asynchronous submit-and-poll workflow, so each job returns a request ID before the video is ready.
+What this repository does provide is a small, working Python client, a Node example, and copy-paste cURL requests for the two live model families HappyWan is said to combine: **Wan 3.0** and **HappyHorse 1.1**, both on MuAPI. If a HappyWan route is confirmed later, the same submit-and-poll integration code applies. MuAPI is asynchronous: every job returns a `request_id`, and you poll for the finished video.
 
 ## Related Projects
 
-- [HappyWan API watch page on MuAPI](https://muapi.ai/happywan), updated if availability is confirmed.
-- [Wan 3 API](https://muapi.ai/wan-3): live Wan 3.0 text, image and reference video models.
-- [HappyHorse 1.1 API](https://muapi.ai/happyhorse-1.1): live text, image, reference and edit endpoints.
+- [HappyWan API watch page on MuAPI](https://muapi.ai/happywan) — updated only if availability is confirmed.
+- [Wan 3 API](https://muapi.ai/wan-3) — live Wan 3.0 text, image and reference video models.
+- [HappyHorse 1.1 API](https://muapi.ai/happyhorse-1.1) — live text, image, reference and video-edit endpoints with 720p and 1080p tiers.
 - [MuAPI API reference](https://muapi.ai/docs/api-reference)
 - [MuAPI API keys](https://muapi.ai/access-keys)
+
+## What is HappyWan?
+
+All we know is what was reported: a model said to combine the Wan family (Alibaba) with HappyHorse, supporting up to 50 reference inputs and up to 45 seconds of video. Treat every one of those details as unconfirmed until an official source or a live API route says otherwise.
+
+| Claim | Status |
+| --- | --- |
+| Model named "HappyWan" | Reported, unconfirmed |
+| Up to 50 reference inputs | Reported in one social post, unverified |
+| Up to 45-second duration | Reported in one social post, unverified |
+| Available on MuAPI | No |
+| Public pricing or request schema | None announced |
+
+## Wan 3.0 vs HappyHorse 1.1 (what you can use today)
+
+| | Wan 3.0 | HappyHorse 1.1 |
+| --- | --- | --- |
+| Availability on MuAPI | Live | Live |
+| Text-to-video | `wan3.0-text-to-video` | `happy-horse-1.1-text-to-video` |
+| Image-to-video | `wan3.0-image-to-video` | `happy-horse-1.1-image-to-video` |
+| Reference-to-video | `wan3.0-reference-to-video` | `happy-horse-1.1-reference-to-video` (1–9 images) |
+| Video editing | — | `happy-horse-1.1-video-edit` |
+| Resolution | Up to 1080p | 720p or 1080p |
+| Pricing | Pay per second, see [Wan 3 API](https://muapi.ai/wan-3) | $0.14/sec (720p), $0.18/sec (1080p); edits billed on input duration |
+
+Current pricing and limits live on the model pages above; check them before budgeting.
+
+## Features
+
+- Wan 3.0 text-to-video.
+- HappyHorse 1.1 text-, image- and reference-to-video, plus natural-language video editing.
+- A reusable Python client with task polling and error handling.
+- A dependency-free Node 18+ polling example.
+- Equivalent cURL requests for direct REST use.
 
 ## Installation
 
@@ -27,6 +61,8 @@ pip install -r requirements.txt
 export MUAPI_API_KEY="your_muapi_api_key"
 ```
 
+The examples need Python 3.9+ and `requests`. You can also copy `.env.example` to `.env` and load it with your preferred environment-variable tool. Get a key at [muapi.ai/access-keys](https://muapi.ai/access-keys).
+
 ## Wan 3.0 text-to-video
 
 ```bash
@@ -37,40 +73,165 @@ python -m examples.text_to_video
 from happywan_api import HappyWanAPI
 
 api = HappyWanAPI()  # Reads MUAPI_API_KEY from the environment
-job = api.wan_text_to_video("A misty mountain valley at sunrise", resolution="720p", duration=5)
+job = api.wan_text_to_video(
+    "A cinematic aerial shot of mist moving through a mountain valley at sunrise.",
+    resolution="720p",
+    duration=5,
+)
 print(api.wait_for_completion(job["request_id"]))
 ```
 
 ## HappyHorse 1.1 reference-to-video
 
-Takes a prompt plus 1–9 public reference image URLs.
+Takes a prompt plus 1–9 public reference image URLs to keep a character or style consistent.
 
 ```bash
 export MUAPI_REFERENCE_IMAGE_URL="https://example.com/character.jpg"
 python -m examples.reference_to_video
 ```
 
-## cURL
+```python
+job = api.reference_to_video(
+    prompt="The character walks through a neon market at night",
+    images_list=["https://example.com/character.jpg"],
+    duration=5,
+    resolution="1080p",
+)
+```
+
+## HappyHorse 1.1 image-to-video
 
 ```bash
-curl -X POST https://api.muapi.ai/api/v1/wan3.0-text-to-video \
-  -H "x-api-key: $MUAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"prompt":"A misty mountain valley at sunrise","resolution":"720p","duration":5}'
-
-# Response: {"request_id":"REQUEST_ID"}
-curl https://api.muapi.ai/api/v1/predictions/REQUEST_ID/result \
-  -H "x-api-key: $MUAPI_API_KEY"
+export MUAPI_INPUT_IMAGE_URL="https://example.com/source.jpg"
+python -m examples.image_to_video
 ```
+
+## HappyHorse 1.1 video edit
+
+Describe the change in plain language. `audio_setting: "origin"` keeps the original audio.
+
+```bash
+export MUAPI_INPUT_VIDEO_URL="https://example.com/source.mp4"
+python -m examples.video_edit
+```
+
+## Node.js
+
+```bash
+MUAPI_API_KEY="your_muapi_api_key" node examples/poll.js
+```
+
+## cURL
+
+Wan 3.0 text-to-video:
+
+```bash
+curl -X POST "https://api.muapi.ai/api/v1/wan3.0-text-to-video" \
+  -H "x-api-key: ${MUAPI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "A cinematic aerial shot of mist moving through a mountain valley at sunrise.",
+    "resolution": "720p",
+    "duration": 5
+  }'
+```
+
+HappyHorse 1.1 reference-to-video:
+
+```bash
+curl -X POST "https://api.muapi.ai/api/v1/happy-horse-1.1-reference-to-video" \
+  -H "x-api-key: ${MUAPI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "The character walks through a neon market at night",
+    "images_list": ["https://example.com/character.jpg"],
+    "aspect_ratio": "16:9",
+    "duration": 5,
+    "resolution": "1080p"
+  }'
+```
+
+HappyHorse 1.1 video edit:
+
+```bash
+curl -X POST "https://api.muapi.ai/api/v1/happy-horse-1.1-video-edit" \
+  -H "x-api-key: ${MUAPI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "video_url": "https://example.com/source.mp4",
+    "prompt": "Change the background to a snowy mountain scene",
+    "audio_setting": "origin",
+    "resolution": "1080p"
+  }'
+```
+
+Every call returns a `request_id`. Poll until the status is `completed` or `failed`:
+
+```bash
+curl "https://api.muapi.ai/api/v1/predictions/REQUEST_ID/result" \
+  -H "x-api-key: ${MUAPI_API_KEY}"
+```
+
+## API reference
+
+Base URL: `https://api.muapi.ai/api/v1`
+
+| Workflow | Method and route | Required fields |
+| --- | --- | --- |
+| Wan 3.0 text-to-video | `POST /wan3.0-text-to-video` | `prompt` |
+| HappyHorse 1.1 text-to-video | `POST /happy-horse-1.1-text-to-video` | `prompt` |
+| HappyHorse 1.1 image-to-video | `POST /happy-horse-1.1-image-to-video` | `images_list` |
+| HappyHorse 1.1 reference-to-video | `POST /happy-horse-1.1-reference-to-video` | `prompt`, `images_list` |
+| HappyHorse 1.1 video edit | `POST /happy-horse-1.1-video-edit` | `video_url`, `prompt` |
+| Poll for result | `GET /predictions/{request_id}/result` | Path parameter `request_id` |
+
+All requests use the `x-api-key` header. Submit endpoints accept JSON and return a request ID for polling.
+
+### Request parameters used in this repository
+
+| Field | Used by | Notes |
+| --- | --- | --- |
+| `prompt` | All generation and edit routes | Text description of the video or edit |
+| `images_list` | HappyHorse image- and reference-to-video | Public image URLs; reference-to-video takes 1–9 |
+| `video_url` | HappyHorse video edit | Public MP4 or MOV URL |
+| `resolution` | All routes | Wan 3.0 up to 1080p; HappyHorse 1.1 `720p` or `1080p` |
+| `duration` | Text, image and reference-to-video | Seconds; the examples use `5` |
+| `aspect_ratio` | HappyHorse generation routes | The examples use `16:9` |
+| `audio_setting` | HappyHorse video edit | `origin` keeps the source audio |
+
+Per-model accepted values can change. Check the [Wan 3 API](https://muapi.ai/wan-3) and [HappyHorse 1.1 API](https://muapi.ai/happyhorse-1.1) pages for the current schema before you hard-code limits.
+
+## Asynchronous workflow
+
+1. Submit a generation or edit request with your API key.
+2. Save the returned `request_id`.
+3. Poll `/api/v1/predictions/{request_id}/result`, or use the Python client's `wait_for_completion` helper.
+4. On `completed`, read the generated video URL from the response. On `failed`, inspect the returned error details.
+
+For production workloads, poll from a background worker or use MuAPI webhooks where available instead of holding a web request open.
+
+## Errors and practical notes
+
+- `requests.raise_for_status()` raises an HTTP error for rejected submissions or polling requests.
+- A successful submit only means the task was accepted; keep polling until a terminal status.
+- Source image and video URLs must be publicly reachable by MuAPI. Upload local files first via the [file upload endpoint](https://muapi.ai/docs/api-reference).
+- Video jobs can take minutes; the client's default timeout is 900 seconds.
+- Keep `MUAPI_API_KEY` in an environment variable or secret store; never commit it.
+
+## If HappyWan launches
+
+This repository will be updated only after a credible release and a confirmed MuAPI route. At that point we will add the verified route, request schema, reference and duration limits, and pricing — and verify the reported 50-reference and 45-second figures against the real endpoint before listing them as specs.
 
 ## FAQ
 
-**Is the HappyWan API available?** No. Not on MuAPI and not confirmed anywhere officially.
+**Is the HappyWan API available?** No. It is not on MuAPI and has not been confirmed by an official source.
 
-**Does HappyWan support 50 references and 45 seconds?** That is the claim in an unverified post. Treat it as unconfirmed.
+**Does HappyWan support 50 references and 45 seconds?** That is the claim in one unverified post. Neither figure is confirmed.
 
 **What should I use today?** Wan 3.0 or HappyHorse 1.1 through the examples above.
 
+**Is this an official HappyWan SDK?** No. It is a MuAPI client for Wan 3.0 and HappyHorse 1.1, published as a watch page and integration starter.
+
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
