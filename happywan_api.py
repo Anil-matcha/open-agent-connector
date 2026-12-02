@@ -35,6 +35,53 @@ class HappyWanAPI:
             {"prompt": prompt, "resolution": resolution, "duration": duration},
         )
 
+    def wan_image_to_video(
+        self, image_url, prompt="", last_image=None, resolution="720p", duration=5
+    ):
+        """Submit a Wan 3.0 image-to-video job (start image, optional end image)."""
+        payload = {
+            "prompt": prompt,
+            "image_url": image_url,
+            "resolution": resolution,
+            "duration": duration,
+        }
+        if last_image:
+            payload["last_image"] = last_image
+        return self._submit("wan3.0-image-to-video", payload)
+
+    def wan_reference_to_video(
+        self,
+        prompt,
+        images_list=None,
+        videos_list=None,
+        audios_list=None,
+        resolution="720p",
+        duration=5,
+    ):
+        """Submit a Wan 3.0 reference-to-video job (up to 10 images, 5 videos, 5 audio)."""
+        payload = {"prompt": prompt, "resolution": resolution, "duration": duration}
+        if images_list:
+            payload["images_list"] = images_list
+        if videos_list:
+            payload["videos_list"] = videos_list
+        if audios_list:
+            payload["audios_list"] = audios_list
+        return self._submit("wan3.0-reference-to-video", payload)
+
+    def happy_horse_text_to_video(
+        self, prompt, aspect_ratio="16:9", duration=5, resolution="720p"
+    ):
+        """Submit a HappyHorse 1.1 text-to-video job."""
+        return self._submit(
+            "happy-horse-1.1-text-to-video",
+            {
+                "prompt": prompt,
+                "aspect_ratio": aspect_ratio,
+                "duration": duration,
+                "resolution": resolution,
+            },
+        )
+
     def reference_to_video(
         self, prompt, images_list, aspect_ratio="16:9", duration=5, resolution="720p"
     ):
