@@ -1,8 +1,8 @@
 """Small Python client for Wan 3 and HappyHorse 1.1 video generation via MuAPI.
 
-HappyWan itself is not available on MuAPI yet. This client targets the two live
-model families it is reported to combine, so your integration code is ready if
-and when a HappyWan route is confirmed.
+Covers the dedicated HappyWan endpoints (text, image and reference to video, up
+to 50 references and 45-second clips) plus the Wan 3.0 and HappyHorse 1.1 model
+families they build on.
 """
 
 import os
@@ -27,6 +27,37 @@ class HappyWanAPI:
         )
         response.raise_for_status()
         return response.json()
+
+    def happywan_text_to_video(self, prompt, resolution="720p", duration=5, aspect_ratio="16:9"):
+        """Submit a HappyWan text-to-video job (clips up to 45 seconds)."""
+        if not 1 <= duration <= 45:
+            raise ValueError("duration must be at most 45 seconds")
+        return self._submit(
+            "happywan-text-to-video",
+            {"prompt": prompt, "resolution": resolution, "duration": duration, "aspect_ratio": aspect_ratio},
+        )
+
+    def happywan_image_to_video(self, images_list, prompt="", resolution="720p", duration=5, aspect_ratio="16:9"):
+        """Submit a HappyWan image-to-video job (clips up to 45 seconds)."""
+        if not images_list:
+            raise ValueError("images_list must contain at least one image URL")
+        if not 1 <= duration <= 45:
+            raise ValueError("duration must be at most 45 seconds")
+        return self._submit(
+            "happywan-image-to-video",
+            {"images_list": images_list, "prompt": prompt, "resolution": resolution, "duration": duration, "aspect_ratio": aspect_ratio},
+        )
+
+    def happywan_reference_to_video(self, prompt, images_list, resolution="720p", duration=5, aspect_ratio="16:9"):
+        """Submit a HappyWan reference-to-video job (up to 50 references, clips up to 45 seconds)."""
+        if not images_list or len(images_list) > 50:
+            raise ValueError("images_list must contain between 1 and 50 reference URLs")
+        if not 1 <= duration <= 45:
+            raise ValueError("duration must be at most 45 seconds")
+        return self._submit(
+            "happywan-reference-to-video",
+            {"prompt": prompt, "images_list": images_list, "resolution": resolution, "duration": duration, "aspect_ratio": aspect_ratio},
+        )
 
     def wan_text_to_video(self, prompt, resolution="720p", duration=5):
         """Submit a Wan 3.0 text-to-video job."""
