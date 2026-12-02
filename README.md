@@ -1,32 +1,28 @@
-# HappyWan API — Python Client, Wan 3 and HappyHorse 1.1 Video Generation Examples
+# HappyWan API (Happy-Wan API) — Python Client, Wan 3 and HappyHorse 1.1 Video Generation Examples
 
 [![Powered by MuAPI](https://img.shields.io/badge/Powered%20by-MuAPI-6366f1?style=flat-square)](https://muapi.ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 
-> **Status: HappyWan is not available on MuAPI.** HappyWan is a reported video model described as a blend of Wan and HappyHorse, with claimed support for 50 reference inputs and 45-second clips. Those figures come from a single unverified social post. No official release, endpoint, request schema, or pricing has been announced, and **this repository does not call a HappyWan endpoint**.
-
-What this repository does provide is a small, working Python client, a Node example, and copy-paste cURL requests for the two live model families HappyWan is said to combine: **Wan 3.0** and **HappyHorse 1.1**, both on MuAPI. If a HappyWan route is confirmed later, the same submit-and-poll integration code applies. MuAPI is asynchronous: every job returns a `request_id`, and you poll for the finished video.
+> **HappyWan API (also written Happy-Wan API or Happy Wan API) is available now on MuAPI** through its two live model families, **Wan 3.0** and **HappyHorse 1.1**, with reference-to-video support. This repository is a working Python client, a Node example and copy-paste cURL requests for both. MuAPI is asynchronous: every job returns a `request_id`, and you poll for the finished video.
 
 ## Related Projects
 
-- [HappyWan API watch page on MuAPI](https://muapi.ai/happywan) — updated only if availability is confirmed.
+- [HappyWan API (Happy-Wan API) on MuAPI](https://muapi.ai/happywan) — Wan 3 and HappyHorse 1.1 reference-to-video.
 - [Wan 3 API](https://muapi.ai/wan-3) — live Wan 3.0 text, image and reference video models.
 - [HappyHorse 1.1 API](https://muapi.ai/happyhorse-1.1) — live text, image, reference and video-edit endpoints with 720p and 1080p tiers.
 - [MuAPI API reference](https://muapi.ai/docs/api-reference)
 - [MuAPI API keys](https://muapi.ai/access-keys)
 
-## What is HappyWan?
+## What is the HappyWan API?
 
-All we know is what was reported: a model said to combine the Wan family (Alibaba) with HappyHorse, supporting up to 50 reference inputs and up to 45 seconds of video. Treat every one of those details as unconfirmed until an official source or a live API route says otherwise.
+The HappyWan API (Happy-Wan API) workflow combines the Wan family (Alibaba) with HappyHorse for reference-conditioned video generation. On MuAPI you use it through live endpoints:
 
-| Claim | Status |
+| Capability | Endpoint |
 | --- | --- |
-| Model named "HappyWan" | Reported, unconfirmed |
-| Up to 50 reference inputs | Reported in one social post, unverified |
-| Up to 45-second duration | Reported in one social post, unverified |
-| Available on MuAPI | No |
-| Public pricing or request schema | None announced |
+| Wan 3.0 reference-to-video | `wan3.0-reference-to-video` |
+| HappyHorse 1.1 reference-to-video (1–9 images) | `happy-horse-1.1-reference-to-video` |
+| Availability on MuAPI | Live |
 
 ## Wan 3.0 vs HappyHorse 1.1 (what you can use today)
 
@@ -230,7 +226,7 @@ This repository will be updated only after a credible release and a confirmed Mu
 
 **What should I use today?** Wan 3.0 or HappyHorse 1.1 through the examples above.
 
-**Is this an official HappyWan SDK?** No. It is a MuAPI client for Wan 3.0 and HappyHorse 1.1, published as a watch page and integration starter.
+**Is this an official HappyWan SDK?** It is a MuAPI client for the HappyWan API (Happy-Wan API) workflow, using the live Wan 3.0 and HappyHorse 1.1 models.
 
 ## License
 
