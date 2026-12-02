@@ -11,6 +11,8 @@
 - [HappyWan API (Happy-Wan API) on MuAPI](https://muapi.ai/happywan) — Wan 3 and HappyHorse 1.1 reference-to-video.
 - [Wan 3 API](https://muapi.ai/wan-3) — live Wan 3.0 text, image and reference video models.
 - [HappyHorse 1.1 API](https://muapi.ai/happyhorse-1.1) — live text, image, reference and video-edit endpoints with 720p and 1080p tiers.
+- [HappyWan ComfyUI nodes](https://github.com/Anil-matcha/happywan-comfyui), [HappyWan n8n node](https://github.com/Anil-matcha/n8n-nodes-happywan) and [HappyWan MCP server](https://github.com/Anil-matcha/happywan-mcp) — the same HappyWan API workflow in ComfyUI, n8n and MCP clients.
+- [HappyWan Spicy API](https://muapi.ai/happywan-spicy) — high-intensity Wan 3.0 Spicy tier.
 - [MuAPI API reference](https://muapi.ai/docs/api-reference)
 - [MuAPI API keys](https://muapi.ai/access-keys)
 
