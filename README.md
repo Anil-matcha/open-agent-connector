@@ -24,6 +24,22 @@ The HappyWan API (Happy-Wan API) workflow combines the Wan family (Alibaba) with
 | HappyHorse 1.1 reference-to-video (1–9 images) | `happy-horse-1.1-reference-to-video` |
 | Availability on MuAPI | Live |
 
+## HappyWan Spicy & Uncensored HappyWan API (Happy-Wan Spicy)
+
+Looking for an **uncensored HappyWan API** or **HappyWan Spicy API**? On MuAPI, "Spicy" is the high-intensity tier: bolder contrast, stronger motion and more dramatic scenes. The Spicy tier for the HappyWan workflow is **Wan 3.0 Spicy**, live now with text, image and reference inputs (HappyHorse 1.1 has no Spicy tier):
+
+| Endpoint | Input |
+| --- | --- |
+| `wan3.0-spicy-text-to-video` | Text prompt |
+| `wan3.0-spicy-image-to-video` | Start image + prompt |
+| `wan3.0-spicy-reference-to-video` | Reference images / videos / audio + prompt |
+
+Use the same submit-and-poll flow as the standard endpoints; only the model route changes. Details: [Wan Spicy API on MuAPI](https://muapi.ai/wan-spicy).
+
+> **Content policy:** Spicy is a separate model tier, not a moderation bypass and not an anything-goes endpoint. Output must comply with MuAPI's terms and applicable law. Do not generate content involving minors, non-consensual imagery or other prohibited material.
+
+<sub>Keywords: HappyWan API, Happy-Wan API, HappyWan Spicy, uncensored HappyWan, uncensored Happy-Wan API, spicy AI video API, uncensored AI video generator API.</sub>
+
 ## Wan 3.0 vs HappyHorse 1.1 (what you can use today)
 
 | | Wan 3.0 | HappyHorse 1.1 |
