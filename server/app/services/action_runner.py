@@ -111,6 +111,15 @@ class ActionRunner:
                         }
                     }
 
+        # Resolve credentials before reserving a new key. Completed calls above
+        # can still be replayed even if the connection has since been removed.
+        credential = await ConnectionService.resolve_credentials(session, tenant_id, provider.service, connection_name)
+        if credential is None and "no_auth" not in provider.auth_types:
+            raise ValueError(
+                f"No configured connection found for service '{provider.service}' (alias: '{connection_name}'). Please connect your credentials first."
+            )
+
+        if scope_key:
             # Register in-progress claim record
             in_progress = IdempotencyRecord(
                 key_hash=scope_key,
@@ -122,13 +131,6 @@ class ActionRunner:
             )
             session.add(in_progress)
             await session.commit()
-
-        # 3. Resolve credentials
-        credential = await ConnectionService.resolve_credentials(session, tenant_id, provider.service, connection_name)
-        if credential is None and "no_auth" not in provider.auth_types:
-            raise ValueError(
-                f"No configured connection found for service '{provider.service}' (alias: '{connection_name}'). Please connect your credentials first."
-            )
 
         # 4. Execute
         execution_id = str(uuid.uuid4())
