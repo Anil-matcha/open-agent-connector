@@ -211,9 +211,16 @@ class McpService:
 
         # 2. Direct Action Execution (e.g. github_create_issue, github_get_current_user)
         target_action = registry.get_action(name)
-        if not target_action and "_" in name:
-            candidate = name.replace("_", ".", 1)
-            target_action = registry.get_action(candidate)
+        if not target_action:
+            # Use the same transformation as tools/list. Provider names can
+            # contain underscores, and some action IDs contain multiple dots.
+            matches = [
+                action for action in registry.list_actions()
+                if action.id.replace(".", "_") == name
+            ]
+            if len(matches) > 1:
+                return {"error": f"Ambiguous MCP tool name: '{name}'; use execute_action with an actionId"}
+            target_action = matches[0] if matches else None
 
         if target_action:
             conn_name = args.pop("connectionName", "default")
